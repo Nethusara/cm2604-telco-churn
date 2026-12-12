@@ -21,13 +21,15 @@ In this project, the `customerID` column was excluded from the model input featu
 
 The quality of the dataset directly affects the reliability of machine learning predictions. Inaccurate, incomplete, or inconsistent data can lead to misleading results and potentially unfair decisions.
 
-During data preparation, the `TotalCharges` column was converted into a numeric data type to ensure it could be processed correctly. The dataset was also explored to understand its structure, identify missing values, and examine the distribution of the target variable before model development.
+During data preparation, the `TotalCharges` column was converted into a numeric data type to ensure it could be processed correctly. Missing values were checked after conversion, and the dataset was explored to understand its structure and target class distribution. No imputation procedure was applied.
 
 ### 2.3 Class Imbalance and Fairness
 
 The dataset contains more customers who did not churn than customers who churned. This class imbalance can influence model performance and cause a model to favour the majority class.
 
 To address this consideration, the project used stratified train-test splitting to preserve the target class distribution. Furthermore, class weighting was considered during hyperparameter tuning for Logistic Regression and Random Forest.
+
+However, addressing class imbalance does not necessarily guarantee demographic fairness. This project did not conduct separate fairness evaluations across demographic groups. Such evaluations should be considered before any real-world deployment.
 
 ### 2.4 Model Evaluation and Responsible Performance Assessment
 
